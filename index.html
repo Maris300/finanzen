@@ -14,7 +14,9 @@
 :root{--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--in:#059669;--out:#dc2626;--ac:#2563eb}
 @media(prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--bd:#334155;--in:#34d399;--out:#f87171;--ac:#60a5fa}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom))}
+html,body{height:100%;overflow:hidden}
+body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+#app{position:fixed;top:0;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-top:env(safe-area-inset-top);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center}
 h1{font-size:24px;margin:0}h2{font-size:17px;margin:18px 16px 8px}
 .card{background:var(--card);border-radius:14px;margin:8px 12px;padding:12px 14px}
