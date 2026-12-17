@@ -400,7 +400,7 @@ $('#aCum').addEventListener('change',analyse);
 
 ['#aP','#aTy','#aC','#aX','#aF','#aT','#aN'].forEach(s=>$(s).addEventListener('change',analyse));$('#aQ').addEventListener('input',analyse);
 $('#aTop').addEventListener('click',e=>{const el=e.target.closest('[data-tx]');if(el)txForm(D.tx.find(t=>t.id===el.dataset.tx),false)});
-$('#aNames').addEventListener('click',e=>{const el=e.target.closest('[data-name]');if(el){$('#aQ').value=el.dataset.name;$('#aX').checked=true;analyse();window.scrollTo({top:0,behavior:'smooth'})}});
+$('#aNames').addEventListener('click',e=>{const el=e.target.closest('[data-name]');if(el){$('#aQ').value=el.dataset.name;$('#aX').checked=true;analyse();$('#app').scrollTo({top:0,behavior:'smooth'})}});
 
 /* ---------- Backup ---------- */
 async function backup(){
@@ -434,7 +434,7 @@ const T={home:'Übersicht',ana:'Analyse',rec:'Daueraufträge',cat:'Kategorien',b
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
  Object.keys(T).forEach(k=>$('#v-'+k).classList.toggle('hid',k!==b.dataset.v));
- $('#ttl').textContent=T[b.dataset.v];$('#fab').classList.toggle('hid',b.dataset.v!=='home');if(b.dataset.v==='ana')analyse();window.scrollTo(0,0)}));
+ $('#ttl').textContent=T[b.dataset.v];$('#fab').classList.toggle('hid',b.dataset.v!=='home');if(b.dataset.v==='ana')analyse();$('#app').scrollTo(0,0)}));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 runRecurring();save();render();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){runRecurring();render()}});
